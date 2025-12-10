@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Number Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            text-align: center;
+            padding-top: 50px;
+        }
+        input {
+            padding: 10px;
+            font-size: 18px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        #msg {
+            margin-top: 20px;
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎉 Random Number Guessing Game</h1>
+    <p>I am thinking of a number between <b>1 and 100</b>.</p>
+
+    <input type="number" id="guess" placeholder="Enter your guess">
+    <button onclick="checkGuess()">Guess</button>
+
+    <div id="msg"></div>
+
+    <script>
+        let number = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+
+        function checkGuess() {
+            const guess = parseInt(document.getElementById("guess").value);
+            const msg = document.getElementById("msg");
+
+            if (isNaN(guess)) {
+                msg.innerHTML = "⚠ Please enter a valid number!";
+                return;
+            }
+
+            attempts++;
+
+            if (guess < number) {
+                msg.innerHTML = "📉 Too low! Try again.";
+            } else if (guess > number) {
+                msg.innerHTML = "📈 Too high! Try again.";
+            } else {
+                msg.innerHTML = `🎊 Correct! You guessed it in ${attempts} attempts.`;
+            }
+        }
+    </script>
+
+</body>
+</html>
